@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form id="login-form">
+            <label for="username">Email:</label>
+            <input type="text" id="username" name="username" required>
+            
+            <label for="password" >Password:</label>
+            <input type="password" id="password" name="password" required>
+            
+            <label for="role">Login as:</label>
+            <div class="role-selection">
+                <label id="cust">
+                  <input type="radio" name="role" value="customer" id="cus" required> Customer
+                </label>
+                <label>
+                  <input type="radio" name="role" value="farmer" id="far" required> Farmer
+                </label>
+              </div>  
+            <p style="padding-left: 0;">Dont have an Account? <span><a href="./Sign_in.html">Sign in</a></span></p>
+            <button type="submit">Login</button>
+        </form>
+        <p id="login-message"></p>
+    </div>
+
+    <script>
+        document.getElementById("login-form").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const role = document.querySelector('input[name="role"]:checked'); // Get selected role
+    const messageElement = document.getElementById("login-message");
+
+    if (!role) {
+        messageElement.textContent = "Please select a role.";
+        messageElement.style.color = "red";
+        return;
+    }
+
+    const roleValue = role.value; // Get the actual value of selected radio button
+
+    messageElement.textContent = `Welcome, ${username}! You are logged in as a ${roleValue}.`;
+    messageElement.style.color = "green";
+
+    // Redirect after 3 seconds based on role
+    setTimeout(() => {
+        if (roleValue === "customer") {
+            window.location.href = "custmerside/home.html";
+        } else if (roleValue === "farmer") {
+            window.location.href = "farmerside/home.html";
+        }
+    }, 3000);
+});
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <link rel="stylesheet" href="./signin.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Signin</h2>
+        <form id="login-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <label for="username">Email:</label>
+            <input type="email" id="Email" name="email" required>
+            
+            <label for="password">Create a Password:</label>
+            <input type="password" id="password" name="password" required>
+            
+            <label for="role">Sign as:</label>
+            <div class="role-selection">
+                <label id="cust">
+                  <input type="radio" name="role" value="customer" id="cus" required> Customer
+                </label>
+                <label>
+                  <input type="radio" name="role" value="farmer" id="far" required> Farmer
+                </label>
+              </div>             
+            <p style="padding-left: 0;" id="to_login_p">Already have an Account? <span><a href="./login.html">Log in</a></span></p>
+            <button type="submit">Signin</button>
+            
+        </form>
+        <p id="login-message"></p>
+    </div>
+
+    <script>
+       document.getElementById("login-form").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form from submitting normally
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("Email").value.trim(); // Fixed ID reference
+    const password = document.getElementById("password").value.trim();
+    const role = document.querySelector('input[name="role"]:checked'); // Get selected role
+    const messageElement = document.getElementById("login-message");
+
+    if (!username || !email || !password) {
+        messageElement.textContent = "Please fill in all required fields.";
+        messageElement.style.color = "red";
+        return;
+    }
+
+    if (!role) {
+        messageElement.textContent = "Please select a role.";
+        messageElement.style.color = "red";
+        return;
+    }
+
+    const roleValue = role.value; // Extract the role value
+
+    messageElement.textContent = `Welcome, ${username}! You are signed in as a ${roleValue}.`;
+    messageElement.style.color = "white";
+
+    // Redirect after 3 seconds based on role
+    setTimeout(() => {
+        if (roleValue === "customer") {
+            window.location.href = "custmerside/home.html"; // Fixed path
+        } else if (roleValue === "farmer") {
+            window.location.href = "custmerside/home.html"; // Fixed path
+        }
+    }, 3000);
+});
+
+
+    </script>
+</body>
+</html>

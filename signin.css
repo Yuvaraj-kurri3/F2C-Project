@@ -1,0 +1,79 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: url('https://shorturl.at/YpBtJ');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.login-container {
+    background-image: url("https://shorturl.at/1AA0q");
+    background-size: cover;
+    padding: 45px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 320px;
+    text-align: center;
+}
+h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+input:focus, select:focus {
+    border-color: #ff5e62;
+    outline: none;
+}
+button {
+    background-color: #ff5e62;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background-color: #e04e50;
+}
+#login-message {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+.role-selection {
+    display: flex;
+    text-align: center;
+    gap: 2px;
+     
+  }
+  .role-selection {
+    display: flex;
+    flex-direction: row;
+      
+  }
+  .role-selection label {
+    cursor: pointer;
+    margin-left: 22px;
+  }
+  #cust{
+    margin-left:63px;
+  }
+  #cus{
+    margin-left:0px;
+  }
+  #to_login_p{
+    margin-top: 10px;
+    color: #ffffff;
+    cursor: pointer;
+  }
